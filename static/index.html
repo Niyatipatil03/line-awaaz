@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line Awaaz</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="lamp" id="lamp" aria-hidden="true"></span>
+    <h1>Line Awaaz</h1>
+    <span class="tag">Sigma Forge</span>
+  </div>
+  <div class="head-right">
+    <span class="pill" id="status">Not connected</span>
+    <span class="pill mono" id="model"></span>
+    <button class="ghost" id="reset" title="Clear records made in the demo and restore sample data">Reset demo data</button>
+  </div>
+</header>
+
+<main>
+  <section class="voice" aria-label="Voice">
+    <div class="mic-row">
+      <button id="mic" class="mic" aria-pressed="false">
+        <span class="mic-dot" aria-hidden="true"></span>
+        <span id="mic-label">Start</span>
+      </button>
+      <div class="meters">
+        <div class="stat">
+          <span class="stat-num" id="latency">--</span>
+          <span class="stat-lab">ms, last response</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="latency-avg">--</span>
+          <span class="stat-lab">ms, average</span>
+        </div>
+      </div>
+    </div>
+    <div class="level" aria-hidden="true"><div id="level-bar"></div></div>
+    <label class="toggle">
+      <input type="checkbox" id="noise"> Add factory noise to the mic (demo)
+    </label>
+    <p class="hint">Speak in Hindi, Marathi, Hinglish or English. Use headphones so the mic does not pick up the reply.</p>
+
+    <div class="transcript" id="transcript" aria-live="polite">
+      <p class="empty" id="transcript-empty">Press Start and say, for example:<br>
+        <em>"Line 2, station 7 pe hinge bolt torque marking miss ho gaya."</em><br>
+        <em>"Kal kaunse defects aur issues aaye?"</em></p>
+    </div>
+
+    <form id="text-form" class="text-form">
+      <input id="text-input" type="text" placeholder="Or type here to test without a mic" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <section class="board" aria-label="Actions and review">
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="timeline" aria-selected="true">Agent actions</button>
+      <button role="tab" class="tab" data-tab="review" aria-selected="false">Review board</button>
+    </nav>
+
+    <div id="timeline" class="panel active">
+      <div class="sources" id="sources"></div>
+      <ol class="timeline" id="timeline-list"></ol>
+      <p class="empty" id="timeline-empty">Every lookup and every saved record appears here, with the document it came from.</p>
+    </div>
+
+    <div id="review" class="panel">
+      <h2>Yesterday, all lines <span class="muted" id="yday"></span></h2>
+      <div class="line-cards" id="line-cards"></div>
+      <h2>Records</h2>
+      <div class="tables">
+        <div><h3>Deviations</h3><table id="t-deviations"></table></div>
+        <div><h3>Recheck tasks</h3><table id="t-recheck"></table></div>
+        <div><h3>Quality holds</h3><table id="t-holds"></table></div>
+        <div><h3>Countermeasure tasks</h3><table id="t-cm"></table></div>
+      </div>
+      <p class="muted small">Sample data for the prototype. The store is a local file that stands in for the plant's quality systems.</p>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
